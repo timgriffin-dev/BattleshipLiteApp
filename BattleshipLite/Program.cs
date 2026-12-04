@@ -30,7 +30,7 @@ while(playAgain == true)
         else
         {
             winner = activePlayer;
-            ConsoleUI.ShowWinner(winner);
+            ConsoleUI.ShowWinner(winner, opponent);
         }
     }
 

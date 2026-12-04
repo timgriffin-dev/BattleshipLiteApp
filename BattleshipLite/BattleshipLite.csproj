@@ -2,13 +2,18 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\BattleshipLiteData\BattleshipLiteData.csproj" />
     <ProjectReference Include="..\BattleshipLiteLogic\BattleshipLiteLogic.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Built into the .exe, so there's no art file to ship or lose. Regenerate with tools/ascii_art.py. -->
+    <EmbeddedResource Include="Art\captain.txt" LogicalName="captain.txt" />
   </ItemGroup>
 
 </Project>

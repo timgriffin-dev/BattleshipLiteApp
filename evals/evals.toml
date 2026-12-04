@@ -1,0 +1,27 @@
+# Evals for specs/001-tests-and-dotnet10.md.
+# Run from the repo root: python3 <path-to-harness>/evals/run_evals.py
+# Each case runs in a fresh temp copy of the repo and passes when its command exits 0.
+
+[[eval]]
+id = "E1"
+checks = "GameLogic unit tests pass (at least 6)"
+run = "evals/tests_pass.sh"
+timeout = 300
+
+[[eval]]
+id = "E2"
+checks = "Every project targets net10.0 (control: finds all 3 projects)"
+run = "evals/targets_net10.sh"
+timeout = 30
+
+[[eval]]
+id = "E3"
+checks = "Scripted game reaches the victory line on .NET 10, no roll-forward"
+run = "evals/scripted_game.sh"
+timeout = 300
+
+[[eval]]
+id = "E4"
+checks = "gitleaks pre-commit hook is committed and executable"
+run = "evals/hook_installed.sh"
+timeout = 30
