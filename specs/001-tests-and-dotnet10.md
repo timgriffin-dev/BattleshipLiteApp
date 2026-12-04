@@ -1,7 +1,7 @@
 # 001: Unit tests and .NET 10
 
-**Status:** approved
-**Progress:** 0 of 4 phases done
+**Status:** done
+**Progress:** 4 of 4 phases done
 **Risk** (set by a person, not the agent):
 - How bad if it's wrong? low
 - How likely are the evals to miss a mistake? low
@@ -69,3 +69,7 @@ Controls:
 | Question | Blocking? | Lean | Confidence | Impact if wrong |
 |----------|-----------|------|------------|-----------------|
 | Should `PlaceShip` with bad input (e.g. `"A"`, `"AA"`) throw, as it does today, or return false? | no | Keep today's behaviour, test that it throws, decide in a later spec | medium | low: ConsoleUI already catches it |
+
+## Result
+
+All 4 evals pass through the harness runner (`4 of 4 passed`). The test project has 13 cases (the 6 behaviours above, some as theories, plus malformed input throwing). Mutation check: breaking `PlayerStillActive` (`< 5` → `< 4`) and `GetShotCount` (count empty squares) made 2 tests fail, so the tests can catch real bugs. E2 now finds 4 projects, including the test project.
