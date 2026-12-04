@@ -76,8 +76,60 @@ internal static class ConsoleUI
         DisplayHitOrMiss(isAHit);
     }
 
-    internal static void ShowWinner(Player winner)
+    // Drawn over the top-left corner of the captain art, where the picture is mostly empty.
+    // The blank first and last lines and the padding keep a clear border around the text.
+    private static readonly string[] VictoryTitle =
     {
+        "",
+        @" _  __    _    ____   ___   ___  __  __ _",
+        @"| |/ /   / \  | __ ) / _ \ / _ \|  \/  | |",
+        @"| ' /   / _ \ |  _ \| | | | | | | |\/| | |",
+        @"| . \  / ___ \| |_) | |_| | |_| | |  | |_|",
+        @"|_|\_\/_/   \_\____/ \___/ \___/|_|  |_(_)",
+        "",
+    };
+
+    private static string LoadArt(string name)
+    {
+        using var stream = typeof(ConsoleUI).Assembly.GetManifestResourceStream(name);
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    }
+
+    private static void ShowArtWithTitle(string art, string[] title, ConsoleColor titleColor)
+    {
+        var defaultColor = Console.ForegroundColor;
+        int titleWidth = title.Max(line => line.Length) + 2; // one space each side
+        var lines = art.TrimEnd('\n').Split('\n');
+
+        for (int i = 0; i < lines.Length; i++)
+        {
+            if (i < title.Length)
+            {
+                Console.ForegroundColor = titleColor;
+                Console.Write((" " + title[i]).PadRight(titleWidth));
+                Console.ForegroundColor = defaultColor;
+                Console.WriteLine(lines[i].Length > titleWidth ? lines[i][titleWidth..] : "");
+            }
+            else
+            {
+                Console.WriteLine(lines[i]);
+            }
+        }
+    }
+
+    internal static void ShowWinner(Player winner, Player loser)
+    {
+        var defaultColor = Console.ForegroundColor;
+        Console.WriteLine();
+        ShowArtWithTitle(LoadArt("captain.txt"), VictoryTitle, ConsoleColor.Red);
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        Console.WriteLine();
+        Console.WriteLine($"{loser.PlayerName}'s fleet now sleeps with the fishes.");
+        Console.WriteLine($"Admiral {winner.PlayerName} rules the seas.");
+        Console.ForegroundColor = defaultColor;
+        Console.WriteLine();
+
         Console.WriteLine($"Congratulations, {winner.PlayerName}.  You won!");
         Console.WriteLine($"{winner.PlayerName} took {GameLogic.GetShotCount(winner)} shots.");
         Console.WriteLine();
@@ -109,7 +161,10 @@ internal static class ConsoleUI
         {
             var defaulColor = Console.ForegroundColor;
             Console.Clear();
-            Console.WriteLine($"{player?.PlayerName ?? "Quitters"} said uncle...LOL", Console.ForegroundColor = ConsoleColor.Magenta);
+            Console.ForegroundColor = ConsoleColor.Magenta;
+            Console.WriteLine(player == null
+                ? "Quitters scuttled the whole fleet and swam for shore."
+                : $"{player.PlayerName} waved the white flag. Coward.");
             Console.ForegroundColor = defaulColor;
             Console.WriteLine();
             Environment.Exit(0);
