@@ -1,6 +1,6 @@
 # BattleshipLiteApp
 
-This app was inspired by Tim Corey's C# Mastercourse.
+This app was inspired by Tim Corey.
 
 ## Credits
 
